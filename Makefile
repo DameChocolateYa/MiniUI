@@ -12,7 +12,7 @@ GLAD_OBJ = build/glad.o
 CFLAGS = -Wall -Wextra -O2 -fPIC -Iinclude
 LDFLAGS = -shared
 
-LIBS = -lglfw -lGL
+LIBS = -lglfw -lGL -lm
 
 all: $(TARGET)
 
@@ -29,10 +29,10 @@ build/glad.o: src/glad.c
 
 install: $(TARGET)
 	cp $(TARGET) /usr/lib/
-	mkdir -p /usr/local/include/miniui
-	cp include/*.h /usr/local/include/miniui/
-	mkdir -p /usr/local/include/miniui/widgets
-	cp include/widgets/*.h /usr/local/include/miniui/widgets/
+	mkdir -p /usr/include/miniui
+	cp include/*.h /usr/include/miniui/
+	mkdir -p /usr/include/miniui/widgets
+	cp include/widgets/*.h /usr/include/miniui/widgets/
 
 clean:
 	rm -rf build

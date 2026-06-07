@@ -1,7 +1,7 @@
 #pragma once
 
 #include <GLFW/glfw3.h>
-#include "math.h"
+#include "muimath.h"
 
 typedef struct {
     float x, y;

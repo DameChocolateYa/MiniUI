@@ -4,7 +4,7 @@
 #include <memory>
 #include <vector>
 
-#include "math.h"
+#include "muimath.h"
 #include "renderer.h"
 #include "widgets/widget.h"
 #include "input.h"
@@ -31,6 +31,8 @@ public:
     void update_events();
     void update();
 
+    void make_current();
+
     template<typename T, typename... Args>
     T *add_widget(Args&&... args) {
         auto widget = std::make_unique<T>(std::forward<Args>(args)...);
@@ -42,7 +44,7 @@ public:
         return ptr;
     }
 private:
-    std::vector<std::unique_ptr<Widget>> widgets;
+    std::vector<std::shared_ptr<Widget>> widgets;
 };
 
 int mui_init();

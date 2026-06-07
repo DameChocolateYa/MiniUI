@@ -7,7 +7,9 @@ Widget::Widget(int x, int y, int width, int height)
     : x(x),
       y(y),
       width(width),
-      height(height) {
+      height(height),
+      local_x(x),
+      local_y(y) {
 }
 
 Widget::~Widget() = default;

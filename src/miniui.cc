@@ -5,7 +5,11 @@
 #include <stdbool.h>
 
 #include "miniui.h"
-#include "math.h"
+#include "muimath.h"
+#include "text.h"
+
+#define STB_TRUETYPE_IMPLEMENTATION
+#include <stb_true_type.h>
 
 const char *vertex_shader_src =
 "#version 330 core\n"
@@ -84,6 +88,7 @@ MUIWindow::MUIWindow(int x, int y, int width, int height, const char *title) {
 }
 
 MUIWindow::~MUIWindow() {
+
     glfwMakeContextCurrent(this->window);
 
     glDeleteProgram(this->shader);
@@ -128,6 +133,10 @@ void MUIWindow::update() {
 
     glfwSwapBuffers(this->window);
     glfwPollEvents();
+}
+
+void MUIWindow::make_current() {
+    glfwMakeContextCurrent(this->window);
 }
 
 void mui_terminate() {

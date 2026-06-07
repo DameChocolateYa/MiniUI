@@ -1,13 +1,15 @@
 #pragma once
 
 #include <memory>
+#include <vector>
 
 class MUIRenderer;
 class MUIInput;
 
-class Widget {
+class Widget : public std::enable_shared_from_this<Widget> {
 public:
     int x, y, width, height;
+    int local_x, local_y; // Position relative to parent
 
     bool visible = true;
     bool enabled = true;
@@ -41,9 +43,28 @@ public:
     bool is_hovered() const;
     bool is_pressed() const;
 
+    template<typename T, typename... Args>
+    T* add_child(Args&&... args) {
+        auto child = std::make_shared<T>(std::forward<Args>(args)...);
+
+        child->set_renderer(renderer);
+        child->set_input(input);
+
+        child->parent = weak_from_this();
+
+        T* ptr = child.get();
+
+        children.push_back(child);
+
+        return ptr;
+    }
+
 protected:
     std::shared_ptr<MUIRenderer> renderer;
     std::shared_ptr<MUIInput> input;
+
+    std::weak_ptr<Widget> parent;
+    std::vector<std::shared_ptr<Widget>> children;
 
     bool still_pressed_after_trigger = false;
 };

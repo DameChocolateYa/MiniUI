@@ -3,7 +3,7 @@
 #include <functional>
 
 #include "miniui.h"
-#include "math.h"
+#include "muimath.h"
 
 class MUIWindow;
 
